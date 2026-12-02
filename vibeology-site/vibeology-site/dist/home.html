@@ -262,19 +262,22 @@ html.splash-on, html.splash-on body { overflow:hidden; }
     radial-gradient(900px 600px at 12% 88%, rgba(241,196,188,.75), transparent 62%),
     linear-gradient(135deg,#F7EDE8 0%,#F1D3CC 48%,#EBC7BF 100%);
   overflow:hidden;
-  transition:transform 1.9s cubic-bezier(.6,.02,.2,1), box-shadow 1.9s ease;
+  transition:transform 2.8s cubic-bezier(.55,.05,.25,1), box-shadow 2.8s ease, filter 2.8s ease;
   will-change:transform;
 }
 .page::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
   background:linear-gradient(90deg,rgba(80,73,66,.35),rgba(80,73,66,0) 60%); transition:opacity 1.9s ease; }
-.turn .page { transform:rotateY(-112deg) skewY(-1.5deg); box-shadow:30px 0 80px rgba(80,73,66,.35); }
+.turn .page { transform:rotateY(-128deg) skewY(-2.5deg); box-shadow:60px 0 140px rgba(80,73,66,.55), inset -40px 0 60px rgba(255,255,255,.55); filter:brightness(.92); }
+.page::before { content:""; position:absolute; top:0; right:0; width:14%; height:100%; pointer-events:none; opacity:0; background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75) 70%,rgba(208,173,116,.55)); transition:opacity 1.2s ease; }
+.turn .page::before { opacity:1; }
+.stage { background:transparent; }
 .turn .page::after { opacity:1; }
 .silk { position:absolute; inset:-6%; width:112%; height:112%; animation:drift 22s ease-in-out infinite alternate; }
 .silk.b { animation-duration:30s; animation-direction:alternate-reverse; }
 @keyframes drift { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(-1.6%,1.4%,0) scale(1.03); } }
 .s-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(18px,4vh,42px); padding:20px; }
-.s-logo { display:block; width:min(78vw,460px,52vh); cursor:pointer; opacity:0; transform:translateY(10px); animation:rise 1.6s .25s cubic-bezier(.2,.7,.2,1) forwards; transition:transform .6s ease; }
-.s-logo:hover { transform:translateY(0) scale(1.015); }
+.s-logo { display:block; width:min(78vw,460px,52vh); cursor:pointer; opacity:0; transform:translateY(10px); animation:rise 1.2s .1s cubic-bezier(.2,.7,.2,1) forwards, heartbeat 1.4s 1.3s ease-in-out infinite; transform-origin:50% 50%; }
+@keyframes heartbeat { 0%{transform:scale(1)} 14%{transform:scale(1.09)} 28%{transform:scale(1)} 42%{transform:scale(1.06)} 70%,100%{transform:scale(1)} }
 .s-logo svg { width:100%; height:auto; display:block; overflow:visible; }
 .enter { position:relative; display:inline-flex; align-items:center; gap:12px; text-decoration:none; cursor:pointer;
   color:var(--espresso); font-family:Montserrat,Arial,sans-serif; font-size:13px; font-weight:500; letter-spacing:.34em; text-transform:uppercase;
@@ -284,9 +287,9 @@ html.splash-on, html.splash-on body { overflow:hidden; }
 .enter::before { right:100%; margin-right:6px; } .enter::after { left:100%; margin-left:6px; }
 .enter:hover,.enter:focus-visible { background:rgba(255,255,255,.55); box-shadow:0 0 34px rgba(208,173,116,.45); letter-spacing:.4em; outline:none; }
 @keyframes rise { to { opacity:1; transform:translateY(0); } }
-.turn .s-logo,.turn .enter { transition:opacity .6s; opacity:0 !important; animation:none; }
+.turn .s-logo { transition:opacity .6s; opacity:0 !important; animation:none; }
 /* homepage content eases in while the page turns */
-.wrap, .sh, .vh { transition:opacity 1.6s ease .3s, transform 1.9s cubic-bezier(.2,.7,.2,1) .2s; }
+.wrap, .sh, .vh { transition:opacity 1.8s ease .2s, transform 2.8s cubic-bezier(.2,.7,.2,1) .1s; }
 html.splash-on:not(.turning) .wrap, html.splash-on:not(.turning) .sh, html.splash-on:not(.turning) .vh { opacity:.0; transform:scale(1.02); }
 @media (prefers-reduced-motion:reduce) {
   .silk { animation:none; }
@@ -316,7 +319,7 @@ html.turning .vh .in > :nth-child(1){animation-delay:.9s} html.turning .vh .in >
 </style>
 </head>
 <body>
-<!-- INTRO SPLASH: logo + Enter. Clicking either peels the page away to reveal this homepage. -->
+<!-- INTRO SPLASH: logo heartbeats, then the page peels away automatically (click logo to skip). Peels the page away to reveal this homepage. -->
 <div class="stage" id="stage">
   <div class="page" id="page">
     <!-- soft silk ribbons with fine champagne lines -->
@@ -348,7 +351,7 @@ html.turning .vh .in > :nth-child(1){animation-delay:.9s} html.turning .vh .in >
           <polygon fill="#504942" points="193,314 227,314 210,350"/>
         </svg>
       </a>
-      <a class="enter" id="enter" href="#home" role="button">Enter <span aria-hidden="true">&rsaquo;</span></a>
+      
     </div>
   </div>
 </div>
@@ -439,10 +442,57 @@ html.turning .vh .in > :nth-child(1){animation-delay:.9s} html.turning .vh .in >
   <section class="center" id="inquiry">
   <h2>Request a Consultation</h2>
   <p>Tell us what you would like to improve and our team will follow up.</p>
-  <div style="max-width:760px;margin:24px auto 0">
-    <iframe src="https://api.leadconnectorhq.com/widget/form/dj5cw3lgQYKLa57VIpmu?service=General&amp;page_url=https://www.beautifulvibemedspa.com/&amp;source=wix-website" style="width:100%;height:1172px;border:none;border-radius:8px" id="inline-dj5cw3lgQYKLa57VIpmu" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Neurotoxin Inquiry—Website" data-height="1172" data-layout-iframe-id="inline-dj5cw3lgQYKLa57VIpmu" data-form-id="dj5cw3lgQYKLa57VIpmu" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Consultation Inquiry"></iframe>
-    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+  <style>
+.qz{max-width:760px;margin:24px auto 0;background:#fff;border:1px solid #e6e6e6;border-radius:24px;padding:28px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.qz h3{font-size:22px;margin:0 0 16px;border:0;padding:0}
+.qz .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.qz .opt{font:500 13px Montserrat,Arial,sans-serif;padding:16px 12px;border:1px solid #e0dcd8;background:#fff;border-radius:14px;cursor:pointer;color:#222;text-align:center;line-height:1.3;transition:border-color .2s,background .2s}
+.qz .opt:hover,.qz .opt.sel{border-color:#F1B8AC;background:#fcf1ee}
+.qz .foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:12px;flex-wrap:wrap}
+.qz .stp{font:500 12px Montserrat,Arial,sans-serif;color:#666}
+.qz .bar{height:4px;width:110px;background:#eee;border-radius:4px;margin-top:6px;overflow:hidden}.qz .bar i{display:block;height:100%;background:#F1B8AC;transition:width .3s}
+.qz .nav{display:flex;gap:10px}
+.qz button.go,.qz button.bk{font:600 13px Montserrat,Arial,sans-serif;border-radius:999px;padding:14px 26px;cursor:pointer;border:1px solid #F1B8AC}
+.qz button.go{background:#F1B8AC;color:#000}.qz button.go[disabled]{opacity:.45;cursor:not-allowed}.qz button.bk{background:#fff;color:#000}
+.qz .chosen{font:500 13px Montserrat,Arial,sans-serif;color:#555;margin:-6px 0 14px}
+@media(min-width:700px){.qz .opts.svc{grid-template-columns:repeat(3,1fr)}}
+</style>
+  <div class="qz" id="qz" data-cfg='{"s": [["Botox, Dysport and Letybo", "service/neurotoxin"], ["Lip Filler", "service/lip-filler"], ["Cheek and Jawline Contouring", "service/cheek-filler"], ["Tear Trough Filler", "service/under-eye-filler"], ["Sculptra and Radiesse", "service/dermal-fillers"], ["Non-Surgical BBL", "service/dermal-fillers"], ["PRP and PRF", "service/prp-prf-biofiller"], ["SkinPen Microneedling", "service/skinpen"], ["Chemical Peels", "service/chemical-peels"], ["Skin Boosters", "service/skin-boosters"], ["Hormone Therapy", "service/hormone-therapy"], ["Medical Weight Loss", "service/medical-weight-loss"], ["Peptide Therapy", "service/peptide-consultation"], ["IV, Glutathione and NAD+", "service/wellness"], ["Hair Restoration", "service/prf-hair-restoration"]], "base": "https://www.beautifulvibemedspa.com/", "pre": "", "url": "https://www.beautifulvibemedspa.com/", "home": true}'>
+    <div id="qz-body"></div>
+    <div class="foot"><div><div class="stp" id="qz-stp"></div><div class="bar"><i id="qz-bar"></i></div></div>
+      <div class="nav"><button type="button" class="bk" id="qz-back">Back</button><button type="button" class="go" id="qz-next">Next</button></div></div>
   </div>
+  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+  <script>
+(function(){
+  var el=document.getElementById("qz"),cfg=JSON.parse(el.getAttribute("data-cfg")),body=document.getElementById("qz-body"),
+      stp=document.getElementById("qz-stp"),bar=document.getElementById("qz-bar"),nx=document.getElementById("qz-next"),bk=document.getElementById("qz-back");
+  var st={step:cfg.pre?2:1,service:cfg.pre||"",timing:""};
+  var T=["This week","In the next 2 weeks","This month","Just researching"];
+  function h(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+  function render(){
+    var n=st.step; stp.textContent="Step "+n+": "+["Service","Timing","Your details"][n-1]; bar.style.width=(n*33.3)+"%";
+    bk.style.visibility=n>1?"visible":"hidden"; nx.style.display=n==3?"none":"inline-block";
+    if(n==1){
+      body.innerHTML='<h3>What service are you interested in?</h3><div class="opts svc">'+cfg.s.map(function(x,i){return '<button type="button" class="opt'+(st.service==x[0]?' sel':'')+'" data-i="'+i+'">'+h(x[0])+'</button>';}).join("")+'</div>';
+      nx.disabled=!st.service;
+      Array.prototype.forEach.call(body.querySelectorAll(".opt"),function(b){b.onclick=function(){var x=cfg.s[+b.getAttribute("data-i")];st.service=x[0];var dest=cfg.base+x[1];
+        if(dest.replace(/\/$/,"")!==cfg.url.replace(/\/$/,"")){try{window.top.location.href=dest;}catch(e){window.open(dest,"_top");}return;}
+        st.step=2;render();};});
+    } else if(n==2){
+      body.innerHTML='<h3>When would you like to come in?</h3><div class="chosen">Service: '+h(st.service)+'</div><div class="opts">'+T.map(function(t){return '<button type="button" class="opt'+(st.timing==t?' sel':'')+'" data-t="'+h(t)+'">'+h(t)+'</button>';}).join("")+'</div>';
+      nx.disabled=!st.timing;
+      Array.prototype.forEach.call(body.querySelectorAll(".opt"),function(b){b.onclick=function(){st.timing=b.getAttribute("data-t");render();};});
+    } else {
+      var q="service="+encodeURIComponent(st.service)+"&timing="+encodeURIComponent(st.timing)+"&page_url="+encodeURIComponent(cfg.url)+"&source=wix-website";
+      body.innerHTML='<h3>Your details</h3><div class="chosen">'+h(st.service)+' · '+h(st.timing)+'</div><iframe src="https://api.leadconnectorhq.com/widget/form/dj5cw3lgQYKLa57VIpmu?'+q+'" style="width:100%;height:1172px;border:none;border-radius:8px" id="inline-dj5cw3lgQYKLa57VIpmu" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Consultation Inquiry—Website" data-height="1172" data-layout-iframe-id="inline-dj5cw3lgQYKLa57VIpmu" data-form-id="dj5cw3lgQYKLa57VIpmu" title="Consultation Inquiry"></iframe>';
+    }
+  }
+  nx.onclick=function(){if(st.step<3){st.step++;render();}};
+  bk.onclick=function(){if(st.step>1){st.step--;render();}};
+  render();
+})();
+  </script>
 </section>
 <section class="next">
     <div>
@@ -467,9 +517,6 @@ html.turning .vh .in > :nth-child(1){animation-delay:.9s} html.turning .vh .in >
 (function () {
   var de = document.documentElement, stage = document.getElementById("stage"), going = false;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var seen = false;
-  try { seen = sessionStorage.getItem("vibe-entered") === "1"; } catch (e) {}
-  if (seen) { stage.className = "stage done"; return; }
   de.classList.add("splash-on");
   /* if this page sits in a very tall embed, keep the splash to one screen at the top */
   function size() { stage.style.height = Math.min(window.innerHeight, 900) + "px"; }
@@ -483,10 +530,10 @@ html.turning .vh .in > :nth-child(1){animation-delay:.9s} html.turning .vh .in >
     setTimeout(function () {
       stage.className = "stage done";
       de.classList.remove("splash-on", "turning");
-    }, reduce ? 1000 : 2000);
+    }, reduce ? 1000 : 3000);
   }
   document.getElementById("logo").addEventListener("click", go);
-  document.getElementById("enter").addEventListener("click", go);
+  setTimeout(go, reduce ? 900 : 2900);   /* auto-peel after the heartbeat */
 })();
 </script>
 </body>
