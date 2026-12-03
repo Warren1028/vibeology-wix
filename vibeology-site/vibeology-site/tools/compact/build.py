@@ -174,15 +174,15 @@ FORM_TAG = re.search(r'<iframe[^>]*id="inline-%s"[^>]*></iframe>' % FORM_ID, loa
 
 BRAND_CSS = r'''
 /* ===== VIBEology brand layer (palette from the client brand sheet) ===== */
-:root{--ivory:#F6F2ED;--nude:#E9DFD5;--sand:#D2C6B7;--champ:#D0AD74;--gold:#B99354;--blue:#A8BEC1;--blue-d:#6F979C;--black:#0B0A09;--espresso:#504942;--sage:#AEB9AD;--blush:#D9AAA1;
---peach:var(--blue-d);--ink:#1A1714;--mint:#EEF1EC;--muted:#504942;--line:#E4DACD;--sans:"Outfit",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
+:root{--ivory:#F6F2ED;--nude:#E9DFD5;--sand:#D2C6B7;--champ:#D0AD74;--gold:#B99354;--blue:#A8BEC1;--blue-d:#8DAAAE;--black:#0B0A09;--espresso:#504942;--sage:#AEB9AD;--blush:#D9AAA1;
+--peach:var(--blue-d);--ink:#1A1714;--mint:#F0E9E0;--muted:#504942;--line:#E4DACD;--sans:"Outfit",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
 body{font-family:var(--sans);background:#fff;color:var(--ink);overflow-x:hidden}
 h1,h2,h3,h4{font-family:var(--sans);font-weight:500}
 h1{font-size:44px}h2{font-size:32px}
 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
-.btn{background:linear-gradient(90deg,#8FB0B5,var(--blue-d));color:#fff;box-shadow:0 12px 26px -14px rgba(111,151,156,.7);font-family:var(--sans)}
+.btn{background:linear-gradient(90deg,#9DB6BA,var(--blue-d));color:#fff;box-shadow:0 12px 26px -14px rgba(141,170,174,.7);font-family:var(--sans)}
 .btn.alt{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
-.ghost{border-color:var(--blue-d);color:var(--blue-d)}.ghost:hover{background:var(--ivory)}
+.ghost{border-color:var(--blue-d);color:var(--espresso)}.ghost:hover{background:var(--ivory)}
 .mint{background:var(--mint)}.blush{background:var(--ivory)}
 .card{border-radius:22px}
 .eyebrow{color:var(--gold)}
@@ -209,8 +209,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
 .hc .btn{box-shadow:none}
 /* tabs */
 .tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;margin:26px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.tabs button{flex:none;font:500 14px var(--sans);color:var(--blue-d);background:#fff;border:1px solid var(--blue-d);border-radius:999px;padding:10px 18px;cursor:pointer;white-space:nowrap}
-.tabs button.on{background:linear-gradient(90deg,#8FB0B5,var(--blue-d));color:#fff;border-color:transparent}
+.tabs button{flex:none;font:500 14px var(--sans);color:var(--espresso);background:#fff;border:1px solid var(--blue);border-radius:999px;padding:10px 18px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:linear-gradient(90deg,#9DB6BA,var(--blue-d));color:#fff;border-color:transparent}
 .panel-x{display:none;animation:fadeup .4s ease both}.panel-x.on{display:block}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ptop{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin-top:10px}
@@ -239,7 +239,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
 .quiz .btn[disabled]{opacity:.45;cursor:default}
 .quiz .fld{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 8px}.quiz .fld .full{grid-column:1/-1}
 .quiz input{font:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;width:100%}.quiz input:focus{outline:none;border-color:var(--blue-d)}
-.quiz .chosen{font-size:13px;color:var(--espresso);background:var(--ivory);border-radius:99px;padding:6px 14px;display:inline-block;margin:6px 0 4px}
+.quiz .chosen{font-size:13px;color:var(--espresso);background:#F6E9E6;border-radius:99px;padding:6px 14px;display:inline-block;margin:6px 0 4px}
 .quiz .fine{font-size:11px;color:var(--muted)}.quiz .err{color:#8A3B2E;font-size:13px;min-height:18px}
 .quiz .back{background:none;border:0;font:500 14px var(--sans);color:var(--espresso);cursor:pointer;text-decoration:underline}
 .tg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:26px;text-align:left}
@@ -263,9 +263,20 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
  .tg{grid-template-columns:repeat(2,1fr);gap:12px}.cats{grid-template-columns:1fr}.cat{min-height:220px}
  .quiz{padding:22px 18px}.quiz .fld{grid-template-columns:1fr}.quiz .row{flex-wrap:wrap}.quiz .row>div{flex:1 1 100%}.quiz .btn{flex:1}.quiz .stp{white-space:nowrap}
 }
+
+/* ===== Brand guide direction: tracked serif labels, cream and stone surfaces, soft shadows ===== */
+.eyebrow,.ptop .ttl .eb,.hc .eb,.next .eb{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:.24em;font-size:13px}
+.hc .eb{font-size:14px;color:#F4F1EC}
+.card,.panel,.quiz,.tile,.ptop .ttl{box-shadow:0 22px 44px -32px rgba(80,73,66,.32)}
+.tile:hover{box-shadow:0 26px 50px -28px rgba(80,73,66,.4)}
+.pick li::marker,.panel li::marker,.why li::marker{color:var(--champ)}
+.safety{border:1px solid var(--nude)}
+.panel.mint{background:#F0E9E0}
+.sage{background:var(--sage)}
+@media (max-width:820px){.hc .eb{letter-spacing:.14em;font-size:12px}}
 '''
 
-HEAD_FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">'
+HEAD_FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Cormorant+Garamond:wght@500;600&amp;display=swap" rel="stylesheet">'
 
 def header(active=''):
     links = ''.join('<a%s href="%s%s" target="_top">%s</a>' % (' class="on"' if k == active else '', BASE, k, CATS[k]['label']) for k in ORDER)
