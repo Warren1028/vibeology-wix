@@ -381,7 +381,7 @@ def build_home():
             'Soften expression lines with a plan built around your features.', 'Restore volume, contour and balance.',
             'SkinPen, peels, boosters and regenerative care for texture and glow.', 'Hormone therapy, weight loss and peptides for how you feel inside.']))
     data = json.dumps([[l, cat, tab, 't-' + ph] for (l, tg, cat, tab, ph) in SERVICES])
-    intro_css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intro.css')).read() + '\n/* intro inside a tall Wix embed: keep the logo near the top of the iframe, cover the whole document */\nhtml.vi-on body{position:relative}\n.vi-intro{position:absolute;inset:0;place-items:initial}\nhtml.vi-on .vi-intro{display:block}\n.vi-stage{position:absolute;left:50%;top:min(50vh,430px);transform:translate(-50%,-50%)}\n.vi-intro.vi-out{transform:none}\n'
+    intro_css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intro.css')).read()
     intro_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intro.js')).read()
     quiz_js = r'''
 (function(){
@@ -411,7 +411,7 @@ def build_home():
            '<meta name="description" content="VIBEology Medspa in Prosper, TX. Neurotoxin, dermal fillers, skin rejuvenation and wellness, guided by a provider who listens first. Book a consultation.">'
            '<link rel="icon" href="img/logo.png">%s<script>try{if(!sessionStorage.getItem("vibe-intro")&&!/[?&]nointro/.test(location.search))document.documentElement.classList.add("vi-on")}catch(e){}</script>'
            '<style>%s%s%s</style></head><body>'
-           '<div class="vi-intro" id="viIntro" aria-hidden="true"><div class="vi-stage"><svg viewBox="0 0 100 100"><circle class="vi-ring" cx="50" cy="50" r="48"/><circle class="vi-ring2" cx="50" cy="50" r="43"/><g class="vi-orbit"><circle cx="50" cy="2" r="1.3"/></g></svg><img class="vi-logo" src="img/logo.png" alt="" width="660" height="700"></div></div>'
+           '<div class="vi-intro" id="viIntro" aria-hidden="true"><div class="vi-ring"></div><div class="vi-pos"><img class="vi-logo" src="img/logo.png" alt="" width="660" height="700"></div></div>'
            '<div class="lh">%s<div class="wrap" id="top">'
            '<div class="hc" style="background-image:url(img/hero-home.jpg)"><div class="in"><div class="eb">VIBEology Medspa · Prosper, TX</div><h1>Refined Aesthetics. <em>Real Results.</em></h1><p>Personalized treatments for natural, radiant confidence.</p><a class="btn" href="#inquiry">Book Your Consultation</a></div></div>'
            '<div class="quiz" id="quiz"><div id="qz-body"></div><div class="row"><div style="display:flex;align-items:center;flex:1"><span class="stp" id="qz-stp"></span><span class="bar"><i id="qz-bar"></i></span></div>'
