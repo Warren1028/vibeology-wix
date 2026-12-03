@@ -1,0 +1,25 @@
+/* ===== Opening animation (home only, once per session) ===== */
+.vi-intro{display:none;position:fixed;inset:0;z-index:2000;place-items:center;background:radial-gradient(circle at 50% 46%,#FFFFFF 0%,#F6F2ED 62%,#E9DFD5 100%);opacity:1;transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1.1s cubic-bezier(.4,0,.2,1),visibility 0s 1.1s;cursor:pointer}
+html.vi-on .vi-intro{display:grid}
+html.vi-on{overflow:hidden}
+.vi-intro.vi-out{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+.vi-stage{position:relative;width:clamp(230px,58vw,320px);aspect-ratio:1}
+.vi-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vi-ring{fill:none;stroke:#D0AD74;stroke-width:.6;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;transform:rotate(-90deg);transform-origin:50% 50%}
+.vi-ring2{fill:none;stroke:#A8BEC1;stroke-width:.4;stroke-dasharray:1.2 3.2;opacity:0;transform-origin:50% 50%}
+.vi-orbit{opacity:0;transform-origin:50% 50%}
+.vi-orbit circle{fill:#D0AD74}
+.vi-logo{position:absolute;left:50%;top:50%;width:52%;height:auto;transform:translate(-50%,-50%) scale(.94);opacity:0;filter:blur(8px)}
+html.vi-go .vi-ring{animation:viDraw 2.4s .35s cubic-bezier(.45,.05,.25,1) forwards}
+html.vi-go .vi-ring2{animation:viFade 1.6s .9s ease forwards,viSpin 26s linear infinite}
+html.vi-go .vi-orbit{animation:viFade 1.4s 1.1s ease forwards,viSpin 9s linear infinite}
+html.vi-go .vi-logo{animation:viLogo 1.7s .2s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes viDraw{to{stroke-dashoffset:0}}
+@keyframes viFade{to{opacity:1}}
+@keyframes viSpin{to{transform:rotate(360deg)}}
+@keyframes viLogo{to{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
+html.vi-rev .lh .tb,html.vi-rev .lh .hd{animation:viDown 1s cubic-bezier(.22,.61,.36,1) both}
+html.vi-rev .lh .wrap{animation:viUp 1.2s .12s cubic-bezier(.22,.61,.36,1) both}
+@keyframes viDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes viUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vi-ring,.vi-ring2,.vi-orbit{animation:none!important;opacity:1;stroke-dashoffset:0}.vi-logo{animation:viFade 1s forwards!important;filter:none}html.vi-rev .lh .tb,html.vi-rev .lh .hd,html.vi-rev .lh .wrap{animation:none}}
