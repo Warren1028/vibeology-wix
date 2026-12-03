@@ -126,14 +126,14 @@ MCSS="""
 .lh .hd .hr .btn{display:none}
 .lh .hd .hr .bell{display:inline-flex}
 .lh .hero{display:flex;flex-direction:column;gap:14px}
-.lh .hc{height:330px;min-height:0;max-height:none;border-radius:22px;padding:26px 20px;justify-content:center;align-items:flex-start;text-align:left;background:linear-gradient(110deg,#F1E6DA 0%,#E9DFD5 55%,#E2D2C2 100%);color:#2b2622}
-.lh .hc::after{background:linear-gradient(90deg,#EFE4D8 0%,rgba(239,228,216,.92) 34%,rgba(239,228,216,0) 64%)}
-.lh .hc>img{left:auto;right:0;width:68%;object-position:62% 22%}
+.lh .hc{height:286px;min-height:0;max-height:none;border-radius:22px;padding:22px 18px;justify-content:center;align-items:flex-start;text-align:left;background:linear-gradient(110deg,#F1E6DA 0%,#E9DFD5 55%,#E2D2C2 100%);color:#2b2622}
+.lh .hc::after{display:none}
+.lh .hc>img{left:auto;right:0;top:0;width:54%;height:100%;object-fit:cover;object-position:47% 22%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 .lh .hc .ey,.lh .hc h1,.lh .hc .fn,.lh .hc>.btn{display:none}
-.lh .hc .mh{display:block;position:relative;z-index:2;max-width:62%}
-.lh .mh h2{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:31px;line-height:1.08;margin:0;color:#2b2622}
-.lh .mh p{margin:14px 0 0;font-size:14px;line-height:1.4;color:#3a342e}
-.lh .mh .btn{margin-top:18px;height:46px;padding:0 20px;font-size:14px;align-self:flex-start;white-space:nowrap}
+.lh .hc .mh{display:block;position:relative;z-index:2;max-width:56%}
+.lh .mh h2{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:29px;line-height:1.06;margin:0;color:#2b2622}
+.lh .mh p{margin:12px 0 0;font-size:13px;line-height:1.4;color:#3a342e}
+.lh .mh .btn{margin-top:14px;height:42px;padding:0 16px;font-size:13px;align-self:flex-start;white-space:nowrap}
 .lh .qz{order:2;display:flex;flex-direction:column;background:#F9F5F0;border:1px solid #E9DFD5;border-radius:22px;padding:18px 16px 18px}
 .lh .qz .qfo{display:contents}
 .lh .qz .qfo>div:first-child{order:-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px}
@@ -147,10 +147,10 @@ MCSS="""
 .lh .qz .qo.t2{max-height:none}
 .lh .mc{display:block;padding:8px 2px 0}
 .lh .mc h2{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:26px;margin:6px 0 14px}
-.lh .bcr{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin:0 -4px}
+.lh .bcr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-bottom:4px}
 .lh .bcr::-webkit-scrollbar{display:none}
-.lh .bc{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12.5px;line-height:1.15;color:#2b2622;text-decoration:none}
-.lh .bc img{width:68px;height:68px;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(80,73,66,.15)}
+.lh .bc{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:11px;line-height:1.15;color:#2b2622;text-decoration:none}
+.lh .bc img{width:100%;aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(80,73,66,.15)}
 .lh .mg{display:flex;align-items:center;gap:0;margin:18px 0 6px;border-radius:18px;overflow:hidden;background:linear-gradient(110deg,#F1E6DA,#EADFD2);text-decoration:none;color:#2b2622;min-height:96px}
 .lh .mg img{width:34%;height:96px;object-fit:cover}
 .lh .mg span{padding:12px 16px;display:flex;flex-direction:column;gap:4px}
