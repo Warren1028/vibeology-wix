@@ -113,7 +113,7 @@ TILES=[('Fine Lines','neurotoxin','overview','photo-3985311.jpg'),('Enhance Feat
 os.makedirs(OUT+'/images/mobile',exist_ok=True)
 for _f in os.listdir(HERE+'/assets_mobile'): shutil.copy(HERE+'/assets_mobile/'+_f,OUT+'/images/mobile/'+_f)
 tiles=''.join('<a class="bc" href="%s%s" data-tab="%s" target="_top"><img src="images/mobile/concern-%d.jpg" alt="" loading="lazy"><span>%s</span></a>'%(BASE,c,tb,k+1,n) for k,(n,c,tb,ph) in enumerate(TILES))
-mob_hero=('<img class="mhi" src="images/mobile/hero.jpg" alt="" width="405" height="324"><div class="mh"><h2>Refined Aesthetics. Real Results.</h2><p>Personalized treatments for natural, radiant confidence.</p>'
+mob_hero=('<img class="mhi" src="images/letybonew.jpg" alt="" width="626" height="516"><div class="mh"><h2>Refined Aesthetics. Real Results.</h2><p>Personalized treatments for natural, radiant confidence.</p>'
           '<a class="btn bp" href="#qz">Book Your Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>')
 i=s.find('Claim Offer'); j=s.find('</a></div>',i)+4
 s=s[:j]+mob_hero+s[j:]
@@ -140,7 +140,7 @@ MCSS="""
  background:radial-gradient(120% 140% at 12% 0%,#FBF3EA 0%,#F0E3D6 48%,#E7D6C5 100%);box-shadow:0 18px 40px rgba(120,96,70,.16),inset 0 1px 0 rgba(255,255,255,.7)}
 .lh .hc::after{display:none}
 .lh .hc>img[data-slot=hero],.lh .hc .ey,.lh .hc h1,.lh .hc .fn,.lh .hc>.btn{display:none}
-.lh .hc>.mhi{display:block;position:absolute;left:auto!important;right:0!important;top:0;bottom:auto;height:100%;width:auto;max-width:none;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%);mask-image:linear-gradient(90deg,transparent 0,#000 20%)}
+.lh .hc>.mhi{display:block;position:absolute;left:auto!important;right:-46px!important;top:0;bottom:auto;height:100%;width:auto;max-width:none;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
 .lh .hc .mh{display:block;position:relative;z-index:2;max-width:56%}
 .lh .mh h2{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:clamp(19px,5.6vw,24px);line-height:1.08;margin:0;max-width:52%;color:#2b2622;text-shadow:0 1px 10px rgba(246,238,228,.9)}
 .lh .mh p{margin:8px 0 0;font-size:11.5px;line-height:1.35;color:#3a342e;max-width:42%}
